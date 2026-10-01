@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.Set;
+
 @Entity
 @Table(name = "agence")
 @Getter @Setter
@@ -22,4 +24,11 @@ public class Agence {
     private String ville;
     private String adresse;
     private String telephone;
+
+    @OneToMany(cascade = CascadeType.ALL ,mappedBy = "agence")
+    private Set<Employe> employe;
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "agence")
+    private Set<Vehicule> vehicule;
+
 }
