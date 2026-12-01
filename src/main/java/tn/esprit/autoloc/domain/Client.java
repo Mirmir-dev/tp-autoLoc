@@ -1,5 +1,7 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -12,7 +14,7 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Client {
 
     @Id
@@ -26,5 +28,6 @@ public class Client {
     private LocalDate dateInscription;
 
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "client")
-    private Set<Reservation> reservations ;
+    @JsonIgnore
+    private Set<Reservation> reservations;
 }

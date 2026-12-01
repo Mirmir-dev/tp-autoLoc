@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -13,7 +14,7 @@ import tn.esprit.autoloc.domain.enums.RoleEmploye;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Employe {
 
     @Id
@@ -25,6 +26,5 @@ public class Employe {
 
     @ManyToOne
     private Agence agence;
-
 
 }

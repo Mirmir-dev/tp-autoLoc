@@ -1,0 +1,24 @@
+package tn.esprit.autoloc.web.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import tn.esprit.autoloc.domain.enums.ModePaiement;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class PaiementDTO {
+
+    private Long idPaiement;
+    private BigDecimal montant;
+    private LocalDate datePaiement;
+    private ModePaiement modePaiement;
+    private ContratDTO contrat;
+
+}

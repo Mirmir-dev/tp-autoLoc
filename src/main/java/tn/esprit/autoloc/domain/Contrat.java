@@ -1,5 +1,7 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -13,8 +15,7 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-
-
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Contrat {
 
     @Id
@@ -27,6 +28,7 @@ public class Contrat {
     @OneToOne
     private Reservation reservation;
 
-    @OneToMany (cascade = CascadeType.ALL, mappedBy = "contrat")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "contrat")
+    @JsonManagedReference("contrat-paiements")
     private Set<Paiement> paiement;
 }

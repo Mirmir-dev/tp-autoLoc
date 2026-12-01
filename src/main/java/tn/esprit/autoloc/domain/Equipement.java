@@ -1,5 +1,7 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -10,11 +12,11 @@ import java.util.Set;
 
 @Entity
 @Table(name = "equipement")
-@Getter @Setter
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
-
-
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Equipement {
 
     @Id
@@ -23,6 +25,7 @@ public class Equipement {
     private String libelle;
 
     @ManyToMany(mappedBy = "equipement")
+    @JsonIgnore
     private Set<Vehicule> vehicule;
 
 }
