@@ -14,8 +14,6 @@ import tn.esprit.autoloc.domain.enums.CategorieVehicule;
 import tn.esprit.autoloc.domain.enums.StatutVehicule;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IClientRepository;
-import tn.esprit.autoloc.repository.IReservationRepository;
-import tn.esprit.autoloc.repository.IVehiculeRepository;
 import tn.esprit.autoloc.service.IAgenceService;
 
 import java.util.HashSet;
@@ -39,14 +37,9 @@ class TpAutoLocApplicationTests {
     @Autowired
     private IClientRepository clientRepository;
 
-    @Autowired
-    private IVehiculeRepository vehiculeRepository;
-
-    @Autowired
-    private IReservationRepository reservationRepository;
-
     @Test
     void contextLoads() {
+        assertThat(agenceService).isNotNull();
     }
 
     private Agence addAgence(CrudRepository<Agence, Long> repository) {
@@ -92,24 +85,25 @@ class TpAutoLocApplicationTests {
         assertThat(saved.getIdAgence()).isNotNull();
     }
 
-    private void loadAgence(CrudRepository<Agence, Long> repository) {
+    private Iterable<Agence> loadAgence(CrudRepository<Agence, Long> repository) {
         System.out.println("=== loadAgence avec depot : " + repository.getClass().getSimpleName() + " (interface CrudRepository) ===");
         Iterable<Agence> agences = repository.findAll();
         for (Agence agence : agences) {
             System.out.println("Agence : [id=" + agence.getIdAgence() + ", nom=" + agence.getNom() + ", ville=" + agence.getVille() + ", adresse=" + agence.getAdresse() + ", tel=" + agence.getTelephone() + "]");
         }
+        return agences;
     }
 
     @Test
     void basicLoadAgence() {
         System.out.println("=== basicLoadAgence ===");
-        loadAgence(basicAgenceRepository);
+        assertThat(loadAgence(basicAgenceRepository)).isNotNull();
     }
 
     @Test
     void fullLoadAgence() {
         System.out.println("=== fullLoadAgence ===");
-        loadAgence(fullAgenceRepository);
+        assertThat(loadAgence(fullAgenceRepository)).isNotNull();
     }
 
     @Test
@@ -119,6 +113,7 @@ class TpAutoLocApplicationTests {
         for (Agence agence : agences) {
             System.out.println("Agence : [id=" + agence.getIdAgence() + ", nom=" + agence.getNom() + ", ville=" + agence.getVille() + ", adresse=" + agence.getAdresse() + ", tel=" + agence.getTelephone() + "]");
         }
+        assertThat(agences).isNotNull();
     }
 
     @Test
@@ -134,6 +129,7 @@ class TpAutoLocApplicationTests {
         for (Agence agence : page.getContent()) {
             System.out.println("Agence : [id=" + agence.getIdAgence() + ", nom=" + agence.getNom() + ", ville=" + agence.getVille() + ", adresse=" + agence.getAdresse() + ", tel=" + agence.getTelephone() + "]");
         }
+        assertThat(page).isNotNull();
     }
 
     @Test
@@ -158,7 +154,7 @@ class TpAutoLocApplicationTests {
     }
 
     @Test
-    void TestClientRepository() {
+    void testClientRepository() {
         System.out.println("******* Client Repository *******");
         Client client1 = new Client();
         client1.setNom("Ben Ammar");
@@ -171,7 +167,7 @@ class TpAutoLocApplicationTests {
         client2.setEmail("yasmine.trabelsi" + System.currentTimeMillis() + "@email.com");
 
         Client savedClient1 = clientRepository.save(client1);
-        Client savedClient2 = clientRepository.save(client2);
+        clientRepository.save(client2);
 
         Long id1 = savedClient1.getIdClient();
 

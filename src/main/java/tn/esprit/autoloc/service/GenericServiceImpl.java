@@ -3,18 +3,18 @@ package tn.esprit.autoloc.service;
 import org.springframework.data.jpa.repository.JpaRepository;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 
-public abstract class GenericServiceImpl<T, ID>
-        extends ReadGenericServiceImpl<T, ID>
-        implements IGenericService<T, ID> {
+public abstract class GenericServiceImpl<T, K>
+        extends ReadGenericServiceImpl<T, K>
+        implements IGenericService<T, K> {
 
-    protected GenericServiceImpl(JpaRepository<T, ID> repository) {
+    protected GenericServiceImpl(JpaRepository<T, K> repository) {
         super(repository);
     }
 
     @Override
     protected abstract String getEntityName();
 
-    protected abstract ID getId(T entity);
+    protected abstract K getId(T entity);
 
     protected abstract void setFields(T source, T target);
 
@@ -34,7 +34,7 @@ public abstract class GenericServiceImpl<T, ID>
     }
 
     @Override
-    public T update(ID id, T entity) {
+    public T update(K id, T entity) {
         if (entity == null) {
             throw new IllegalArgumentException("L'entité " + getEntityName() + " ne peut pas être nulle");
         }
@@ -47,7 +47,7 @@ public abstract class GenericServiceImpl<T, ID>
     }
 
     @Override
-    public void deleteById(ID id) {
+    public void deleteById(K id) {
         if (id == null) {
             throw new IllegalArgumentException("L'identifiant de " + getEntityName() + " ne peut pas être null");
         }

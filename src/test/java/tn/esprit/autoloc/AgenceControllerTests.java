@@ -193,4 +193,5 @@ class AgenceControllerTests {
                 .andExpect(jsonPath("$.info.title").value("AutoLoc API"))
                 .andExpect(jsonPath("$.info.version").value("1.0.0"));
     }
+
 }

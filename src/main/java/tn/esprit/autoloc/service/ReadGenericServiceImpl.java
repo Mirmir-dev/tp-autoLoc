@@ -7,14 +7,14 @@ import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import java.util.List;
 
 @RequiredArgsConstructor
-public abstract class ReadGenericServiceImpl<T, ID> implements IReadGenericService<T, ID> {
+public abstract class ReadGenericServiceImpl<T, K> implements IReadGenericService<T, K> {
 
-    protected final JpaRepository<T, ID> repository;
+    protected final JpaRepository<T, K> repository;
 
     protected abstract String getEntityName();
 
     @Override
-    public T findById(ID id) {
+    public T findById(K id) {
         if (id == null) {
             throw new IllegalArgumentException("L'identifiant de " + getEntityName() + " ne peut pas être null");
         }
